@@ -1,0 +1,12 @@
+# Shining Force III Premium Disc (Japan) -> Simplified Chinese v1.0.0 Checksums
+
+[Original Redump Source Disc (Japan, Redump ID 6106979)]
+f024e086293812f0dfa0b46626a9235ef0d54397d1b4a42d2f56036833da358a  Shining Force III Premium Disc (Japan) (Track 1).bin
+f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047  Shining Force III Premium Disc (Japan) (Track 2).bin
+
+[Binary Delta Patch (xdelta3)]
+89b3c64744a98027b55bec779d827ed2c0fd297418a1011b3b5e55097307a666  sf3_premium_disc_cn_v1.0.0_track1.xdelta
+
+[Expected Patched Output (Simplified Chinese v1.0.0)]
+dd2497fe97721108c8a925becb75e03d892e4ab8839ee22597c61401fa112749  光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin
+f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047  光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin

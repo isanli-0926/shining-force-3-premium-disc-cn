@@ -1,0 +1,14 @@
+# Never commit copyrighted game disc images or large binaries
+*.bin
+*.iso
+*.cue.bak
+*.chd
+*.img
+*.mdf
+*.mds
+*.7z
+*.zip
+*.rar
+.DS_Store
+Thumbs.db
+output/
