@@ -1,7 +1,7 @@
 # 《光明力量 III 特典盘》简体中文汉化补丁 v1.0.0
 
 > **Shining Force III Premium Disc (Japan) — Simplified Chinese Translation Patch (v1.0.0)**  
-> 作者：**isan**
+> 作者：**isan**（[B 站主页](https://space.bilibili.com/7878035)）
 
 本仓库发布世嘉土星经典名作 **《光明力量 III 特典盘》（Shining Force III Premium Disc）** 的 **简体中文汉化版 v1.0.0** 纯差分补丁（`.xdelta`）。
 
@@ -9,10 +9,10 @@
 > 本仓库与 Releases **仅提供原创汉化差分补丁、打补丁脚本与说明文档，绝不包含任何世嘉（SEGA / Camelot）原版游戏光盘镜像（ROM / ISO / BIN）**。使用前请自备正版日文特典盘备份镜像（Redump 标准 BIN/CUE）。
 >
 > 🧪 **测试状态与 Bug 反馈提示**  
-> 本汉化版 v1.0.0 已完成全盘数据校验与核心模式实机验证，但**尚未进行全流程全面实测**。如你在实机或模拟器游玩过程中遇到任何文本错位、显示异常或运行 Bug，非常欢迎通过 **[GitHub Issues](../../issues)** 或在 **B 站私信作者** 反馈（建议附上截图及所用模拟器/设备信息），作者会持续跟进修复！
+> 本汉化版 v1.0.0 已完成全盘数据校验与核心模式实机验证，但**尚未进行全流程全面实测**。如你在实机或模拟器游玩过程中遇到任何文本错位、显示异常或运行 Bug，非常欢迎通过 **[GitHub Issues](../../issues)** 或在 **[B 站私信作者](https://space.bilibili.com/7878035)** 反馈（建议附上截图及所用模拟器/设备信息），作者会持续跟进修复！
 >
 > 💬 **打补丁协助与交流**  
-> 如果对打补丁流程不太熟悉、操作过程中遇到困难或有其他使用问题，除了提交 **[GitHub Issues](../../issues)** 外，也可以直接在 **B 站私信作者** 交流求助。
+> 如果对打补丁流程不太熟悉、操作过程中遇到困难或有其他使用问题，除了提交 **[GitHub Issues](../../issues)** 外，也可以直接在 **[B 站私信作者](https://space.bilibili.com/7878035)** 交流求助。
 
 ---
 
@@ -121,7 +121,7 @@ chmod +x apply_patch_macos_linux.sh
 - **Q：推荐用什么模拟器运行？**  
   A：PC / macOS 推荐 **Mednafen** 或 **RetroArch（Beetle Saturn 核心）**；移动端推荐 **Yaba Sanshiro 2** 或兼容土星核心；请加载 **`.cue`** 文件而不是 `.bin`。
 - **Q：不太熟悉打补丁流程，操作遇到困难怎么办？**  
-  A：建议先按上方「方式一（Delta Patcher 图形界面）」逐步操作；如果仍然卡住或报错，欢迎在 **[GitHub Issues](../../issues)** 附上截图留言，或直接在 **B 站私信作者** 获取协助。
+  A：建议先按上方「方式一（Delta Patcher 图形界面）」逐步操作；如果仍然卡住或报错，欢迎在 **[GitHub Issues](../../issues)** 附上截图留言，或直接在 **[B 站私信作者](https://space.bilibili.com/7878035)** 获取协助。
 
 ---
 
