@@ -18,9 +18,9 @@ $RedumpT2Size      = 1818096
 $PatchFile = Join-Path $WorkDir "sf3_premium_disc_cn_v1.0.0_track1.xdelta"
 $OutDir    = Join-Path $WorkDir "output_sf3_premium_cn_v1.0.0"
 $TmpT1     = Join-Path $OutDir  "tmp_track1_patched.bin"
-$OutT1Name = "光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin"
-$OutT2Name = "光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin"
-$OutCueName = "光明力量3 特典盘 (汉化版 v1.0.0).cue"
+$OutT1Name  = "Shining Force III Premium Disc (CN v1.0.0) (Track 1).bin"
+$OutT2Name  = "Shining Force III Premium Disc (CN v1.0.0) (Track 2).bin"
+$OutCueName = "Shining Force III Premium Disc (CN v1.0.0).cue"
 $OutT1     = Join-Path $OutDir $OutT1Name
 $OutT2     = Join-Path $OutDir $OutT2Name
 $OutCue    = Join-Path $OutDir $OutCueName
@@ -146,16 +146,15 @@ try {
         Copy-Item -LiteralPath $BundledCue -Destination $OutCue -Force
     } else {
         $cueContent = @(
-            'CATALOG 0000000000000'
-            'FILE "光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin" BINARY'
+            'FILE "Shining Force III Premium Disc (CN v1.0.0) (Track 1).bin" BINARY'
             '  TRACK 01 MODE1/2352'
             '    INDEX 01 00:00:00'
-            'FILE "光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin" BINARY'
+            'FILE "Shining Force III Premium Disc (CN v1.0.0) (Track 2).bin" BINARY'
             '  TRACK 02 AUDIO'
             '    INDEX 00 00:00:00'
             '    INDEX 01 00:02:00'
         ) -join "`r`n"
-        [System.IO.File]::WriteAllText($OutCue, $cueContent + "`r`n", (New-Object System.Text.UTF8Encoding($false)))
+        [System.IO.File]::WriteAllText($OutCue, $cueContent + "`r`n", [System.Text.Encoding]::ASCII)
     }
 
     # 6. Verify output Track 1 SHA-256
@@ -173,7 +172,7 @@ try {
     Write-Host "  [成功] 《光明力量 III 特典盘》汉化版 v1.0.0 生成并校验通过！" -ForegroundColor Green
     Write-Host "============================================================" -ForegroundColor Green
     Write-Host "输出目录：$OutDir" -ForegroundColor White
-    Write-Host "请用模拟器（Mednafen / RetroArch Beetle Saturn / Yaba Sanshiro）加载以下文件：" -ForegroundColor Cyan
+    Write-Host "请用模拟器（SSF / Mednafen / RetroArch Beetle Saturn / Yaba Sanshiro）加载以下文件：" -ForegroundColor Cyan
     Write-Host "  $OutCue" -ForegroundColor Yellow
     exit 0
 }

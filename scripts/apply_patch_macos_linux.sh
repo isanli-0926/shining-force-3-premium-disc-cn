@@ -57,9 +57,9 @@ fi
 echo "✅ 已匹配原盘 Track 1: $(basename "$FOUND_T1")"
 mkdir -p "$OUT_DIR"
 
-OUT_T1="$OUT_DIR/光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin"
-OUT_T2="$OUT_DIR/光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin"
-OUT_CUE="$OUT_DIR/光明力量3 特典盘 (汉化版 v1.0.0).cue"
+OUT_T1="$OUT_DIR/Shining Force III Premium Disc (CN v1.0.0) (Track 1).bin"
+OUT_T2="$OUT_DIR/Shining Force III Premium Disc (CN v1.0.0) (Track 2).bin"
+OUT_CUE="$OUT_DIR/Shining Force III Premium Disc (CN v1.0.0).cue"
 
 echo "🛠️  正在应用 xdelta3 差分补丁..."
 xdelta3 -f -d -s "$FOUND_T1" "$PATCH_FILE" "$OUT_T1"
@@ -82,7 +82,7 @@ else
   echo "   $OUT_T2"
 fi
 
-printf 'CATALOG 0000000000000\r\nFILE "光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\nFILE "光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin" BINARY\r\n  TRACK 02 AUDIO\r\n    INDEX 00 00:00:00\r\n    INDEX 01 00:02:00\r\n' > "$OUT_CUE"
+printf 'FILE "Shining Force III Premium Disc (CN v1.0.0) (Track 1).bin" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\nFILE "Shining Force III Premium Disc (CN v1.0.0) (Track 2).bin" BINARY\r\n  TRACK 02 AUDIO\r\n    INDEX 00 00:00:00\r\n    INDEX 01 00:02:00\r\n' > "$OUT_CUE"
 
 echo ""
 echo "🎉 汉化版 v1.0.0 构建完成！输出目录："

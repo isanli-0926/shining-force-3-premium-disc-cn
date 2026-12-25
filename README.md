@@ -39,7 +39,7 @@
   - 主菜单与影像菜单（`MODESEL.SPR` / `MOVIESEL.SPR` / `MOVSEL2.SPR`）：保留原紫霞云层与金属质感。
   - 原画集手柄操作图与浮标（`X1ILLUST.BIN`）及返回按钮（`X1MOVSEL.BIN`）：无损 16-bit LZSS 原地压缩替换。
 - **标准光盘级扇区校验**：
-  - 全量重算改动扇区的 ECMA-130 EDC / P-ECC / Q-ECC（共 318 个扇区），兼容 **Mednafen / RetroArch (Beetle Saturn) / Yaba Sanshiro / 实机光驱或 ODE（Fenrir / Satiator / Saroo 等）**。
+  - 全量重算改动扇区的 ECMA-130 EDC / P-ECC / Q-ECC（共 318 个扇区），并采用**纯英文 ASCII 镜像文件名与标准 `.cue`**，全面兼容 **SSF（含 PreviewVer R37CH 等各版本）/ Mednafen / RetroArch (Beetle Saturn) / Yaba Sanshiro / 实机光驱或 ODE（Fenrir / Satiator / Saroo 等）**。
 
 ---
 
@@ -72,10 +72,11 @@
    - **XDelta patch**：选择下载好的 `sf3_premium_disc_cn_v1.0.0_track1.xdelta`
    - 点击齿轮图标勾选备份原文件（可选），然后点击 **Apply patch**。
 3. 将生成好的新 Track 1 重命名为：
-   `光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin`
+   `Shining Force III Premium Disc (CN v1.0.0) (Track 1).bin`
 4. 把原盘的 `Track 2.bin` 复制一份到同一文件夹，重命名为：
-   `光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin`
-5. 把补丁包里的 `光明力量3 特典盘 (汉化版 v1.0.0).cue` 放入同一个文件夹，用模拟器加载 `.cue` 文件即可开玩！
+   `Shining Force III Premium Disc (CN v1.0.0) (Track 2).bin`
+5. 把补丁包里的 `Shining Force III Premium Disc (CN v1.0.0).cue` 放入同一个文件夹，用模拟器加载 `.cue` 文件即可开玩！
+   > 💡 成品采用纯英文 ASCII 文件名，彻底避免 **SSF 模拟器**（使用 Windows ANSI 代码页 `fopen` 读取 `.cue`）及部分实机 ODE 因 UTF-8 中文名报「文件打开错误」的问题。
 
 ---
 
@@ -109,8 +110,8 @@ chmod +x apply_patch_macos_linux.sh
 | 文件 | SHA-256 |
 | :--- | :--- |
 | `sf3_premium_disc_cn_v1.0.0_track1.xdelta`（补丁本身） | `89b3c64744a98027b55bec779d827ed2c0fd297418a1011b3b5e55097307a666` |
-| `光明力量3 特典盘 (汉化版 v1.0.0) (Track 1).bin`（成品 Track 1） | `dd2497fe97721108c8a925becb75e03d892e4ab8839ee22597c61401fa112749` |
-| `光明力量3 特典盘 (汉化版 v1.0.0) (Track 2).bin`（原样复制 Track 2） | `f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047` |
+| `Shining Force III Premium Disc (CN v1.0.0) (Track 1).bin`（成品 Track 1） | `dd2497fe97721108c8a925becb75e03d892e4ab8839ee22597c61401fa112749` |
+| `Shining Force III Premium Disc (CN v1.0.0) (Track 2).bin`（原样复制 Track 2） | `f5b6d03d99bb85f42066a4691df5b43cc4e64f792e434e38d68ebf15f10ea047` |
 
 ---
 
@@ -118,10 +119,12 @@ chmod +x apply_patch_macos_linux.sh
 
 - **Q：打补丁时提示 `XD3_INVALID_INPUT` / 校验失败怎么办？**  
   A：说明你的源镜像不是 Redump 标准 `MODE1/2352` 双轨格式（例如误用了 `.iso`、`.chd` 或单轨合并镜像）。如果手头是 `.chd`，可先用 `chdman extractcd` 还原回标准 BIN/CUE 再核对上方 SHA-256。
+- **Q：使用 SSF 模拟器（如 `SSF PreviewVer R37CH`）加载 `.cue` 报错「文件打开错误」怎么办？**  
+  A：**最新版补丁包已根治此问题**——成品与 `.cue` 已统一改为纯英文 ASCII 文件名，直接加载 `Shining Force III Premium Disc (CN v1.0.0).cue` 即可（确认 SSF 的 **Option → Peripheral → Area** 设为 **Japan**）。如果你使用的是早先下载的中文文件名 `.cue`，只需用 Windows 记事本打开该 `.cue` →「另存为」→ 将编码从 `UTF-8` 改为 **`ANSI`** 覆盖保存，或将 `.bin` 和 `.cue` 改为纯英文名并同步修改 `.cue` 内的文件名即可。
 - **Q：模拟器加载 `.cue` 报错找不到文件？**  
   A：请确保 `.cue`、`(Track 1).bin`、`(Track 2).bin` 三个文件在**同一个文件夹**，且文件名与 `.cue` 内部引号中的名称完全一致。
 - **Q：推荐用什么模拟器运行？**  
-  A：PC / macOS 推荐 **Mednafen** 或 **RetroArch（Beetle Saturn 核心）**；移动端推荐 **Yaba Sanshiro 2** 或兼容土星核心；请加载 **`.cue`** 文件而不是 `.bin`。
+  A：PC / macOS 推荐 **SSF（PreviewVer R37CH 等）**、**Mednafen** 或 **RetroArch（Beetle Saturn 核心）**；移动端推荐 **Yaba Sanshiro 2** 或兼容土星核心；请加载 **`.cue`** 文件而不是 `.bin`。
 - **Q：不太熟悉打补丁流程，操作遇到困难怎么办？**  
   A：建议先按上方「方式一（Delta Patcher 图形界面）」逐步操作；如果仍然卡住或报错，欢迎在 **[GitHub Issues](../../issues)** 附上截图留言，或直接在 **[B 站私信作者](https://space.bilibili.com/7878035)** 获取协助。
 
