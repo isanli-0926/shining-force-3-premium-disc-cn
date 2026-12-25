@@ -46,7 +46,7 @@
 ## 📦 下载补丁
 
 请前往右侧 **[Releases 页面](../../releases/latest)** 下载：
-- 推荐下载打包好的 **`SF3_Premium_Disc_CN_v1.0.0_Patch.zip`**（内含 `.xdelta` 补丁、`.cue` 文件与一键打补丁脚本），或单独下载 `sf3_premium_disc_cn_v1.0.0_track1.xdelta`。
+- 推荐下载打包好的 **`SF3_Premium_Disc_CN_v1.0.0_Patch.zip`**（已内置官方开源 `xdelta3.exe`、`.xdelta` 补丁、`.cue` 文件与一键打补丁脚本，Windows 用户解压即可直接双击使用），或单独下载 `sf3_premium_disc_cn_v1.0.0_track1.xdelta`。
 
 ---
 
@@ -95,10 +95,12 @@ chmod +x apply_patch_macos_linux.sh
 
 ---
 
-### 方式三：Windows 命令行脚本
+### 方式三：Windows 一键脚本（推荐，压缩包已内置 `xdelta3.exe`）
 
-1. 将 `xdelta3.exe`、原盘 `Track 1.bin`、`Track 2.bin` 与补丁包解压在同一目录下。
-2. 双击运行 `apply_patch_windows.bat`，按提示完成打补丁与校验即可。
+1. 从 Releases 下载 **`SF3_Premium_Disc_CN_v1.0.0_Patch.zip`** 并解压到任意文件夹（包内**已自带官方原版 `xdelta3.exe` v3.1.0**，无需再单独下载工具）。
+2. 将你的日文原盘 `Track 1.bin`、`Track 2.bin` 放进同一个文件夹（脚本支持按 Redump 文件名或精确字节大小自动识别）。
+3. 直接双击运行 `apply_patch_windows.bat`，按提示等待几秒即可自动完成打补丁、生成 `.cue` 与 SHA-256 校验！
+   > 注：如果你是从 Git 源码单独下载脚本，可从 [jmacd/xdelta-gpl v3.1.0](https://github.com/jmacd/xdelta-gpl/releases/tag/v3.1.0) 下载 `xdelta3-3.1.0-x86_64.exe` 重命名为 `xdelta3.exe` 放在同目录，或直接下载 Releases 完整压缩包。
 
 ---
 
